@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checklist de Auditoria Geral do SIG - Grupo Triunfante</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f4f4; color: #333; line-height: 1.6; margin: 0; padding: 20px; }
+        .container { max-width: 900px; margin: auto; background: #fff; padding: 20px 30px; border-radius: 8px; box-shadow: 0 0 15px rgba(0,0,0,0.1); }
+        h1, h2 { text-align: center; color: #c00; }
+        fieldset { border: 1px solid #ddd; border-radius: 5px; padding: 15px; margin-bottom: 20px; }
+        legend { font-weight: bold; color: #555; padding: 0 10px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        input[type="text"], input[type="date"], select, textarea, input[type="file"] { width: 100%; padding: 8px; margin-bottom: 10px; border-radius: 4px; border: 1px solid #ccc; box-sizing: border-box; }
+        details { border: 1px solid #ddd; border-radius: 5px; margin-bottom: 10px; }
+        summary { font-weight: bold; background-color: #f7f7f7; padding: 10px; cursor: pointer; outline: none; border-radius: 5px; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 8px; border: 1px solid #ddd; text-align: left; vertical-align: middle; }
+        th { background-color: #e9e9e9; }
+        .score-options { display: flex; justify-content: space-around; align-items: center; min-width: 150px; }
+        input[type="submit"] { background-color: #c00; color: white; padding: 12px 20px; border: none; border-radius: 4px; cursor: pointer; font-size: 16px; width: 100%; }
+        input[type="submit"]:hover { background-color: #a00; }
+        input[type="submit"]:disabled { background-color: #999; }
+        #score-display { font-size: 1.5em; font-weight: bold; }
+        input[readonly] { background-color: #eee; cursor: not-allowed; }
+        #success-message { text-align: center; padding: 40px; border: 2px dashed #28a745; border-radius: 8px; background-color: #f0fff4; display: none; }
+        #success-message h2 { color: #28a745; }
+        .new-audit-button { background-color: #28a745; color: white; padding: 10px 15px; border: none; border-radius: 4px; cursor: pointer; font-size: 16px; margin-top: 20px;}
+        .evidence-upload { display: none; margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div id="audit-form-container">
+            <h1>Checklist de Auditoria Geral do S.I.G.</h1>
+            <form id="audit-form">
+                
+                <fieldset>
+                    <legend>Cabeçalho da Auditoria</legend>
+                    <label for="data_auditoria">Data da Auditoria:</label>
+                    <input type="date" id="data_auditoria" name="data_auditoria" required>
+                    
+                    <label for="unidade_auditada">Unidade Auditada:</label>
+                    <select id="unidade_auditada" name="unidade_auditada" required>
+                        <option value="">Selecione a Unidade</option><option value="API">API</option><option value="CTD">CTD</option><option value="MCD/TCG">MCD/TCG</option><option value="TBL">TBL</option><option value="TCA">TCA</option><option value="TBA/TPA">TBA/TPA</option><option value="TBE">TBE</option><option value="TPH">TPH</option><option value="TSJ">TSJ</option>
+                    </select>
+                    
+                    <label for="auditor_lider">Auditor(es):</label>
+                    <input type="text" id="auditor_lider" name="auditor_lider" required>
+                </fieldset>
+
+                <details open>
+                    <summary>1. Pilar: Programa SOL (Segurança, Organização e Limpeza)</summary>
+                    <table>
+                        <tr><th>Critério de Avaliação</th><th>Pontuação (1-5)</th><th>Comentários / Plano de Ação e Evidência</th></tr>
+                        <tr><td><b>SOL-01</b> - A unidade demonstra uma cultura de Utilização, mantendo as áreas livres de itens desnecessários?</td><td class="score-options" data-id="SOL-01"><input type="radio" name="score[SOL-01]" value="1" required>1 <input type="radio" name="score[SOL-01]" value="2">2 <input type="radio" name="score[SOL-01]" value="3">3 <input type="radio" name="score[SOL-01]" value="4">4 <input type="radio" name="score[SOL-01]" value="5">5</td><td><textarea name="comments[SOL-01]" rows="2" placeholder="Descreva a anomalia e o plano de ação..."></textarea><div class="evidence-upload" id="evidence-container-SOL-01"><label style="font-size: 0.8em; font-weight: normal;">Anexar evidência (obrigatório para nota ≤ 3):</label><input type="file" name="files[SOL-01]" accept="image/*"></div></td></tr>
+                        <tr><td><b>SOL-02</b> - A Organização é evidente, com locais definidos e sinalizados para ferramentas, materiais e documentos?</td><td class="score-options" data-id="SOL-02"><input type="radio" name="score[SOL-02]" value="1" required>1 <input type="radio" name="score[SOL-02]" value="2">2 <input type="radio" name="score[SOL-02]" value="3">3 <input type="radio" name="score[SOL-02]" value="4">4 <input type="radio" name="score[SOL-02]" value="5">5</td><td><textarea name="comments[SOL-02]" rows="2" placeholder="Descreva a anomalia e o plano de ação..."></textarea><div class="evidence-upload" id="evidence-container-SOL-02"><label style="font-size: 0.8em; font-weight: normal;">Anexar evidência (obrigatório para nota ≤ 3):</label><input type="file" name="files[SOL-02]" accept="image/*"></div></td></tr>
+                        <tr><td><b>SOL-03</b> - A unidade como um todo se apresenta limpa e bem conservada, refletindo o senso de Limpeza?</td><td class="score-options" data-id="SOL-03"><input type="radio" name="score[SOL-03]" value="1" required>1 <input type="radio" name="score[SOL-03]" value="2">2 <input type="radio" name="score[SOL-03]" value="3">3 <input type="radio" name="score[SOL-03]" value="4">4 <input type="radio" name="score[SOL-03]" value="5">5</td><td><textarea name="comments[SOL-03]" rows="2" placeholder="Descreva a anomalia e o plano de ação..."></textarea><div class="evidence-upload" id="evidence-container-SOL-03"><label style="font-size: 0.8em; font-weight: normal;">Anexar evidência (obrigatório para nota ≤ 3):</label><input type="file" name="files[SOL-03]" accept="image/*"></div></td></tr>
+                        <tr><td><b>SOL-04</b> - As normas de Segurança e os padrões visuais do programa são consistentes em toda a unidade?</td><td class="score-options" data-id="SOL-04"><input type="radio" name="score[SOL-04]" value="1" required>1 <input type="radio" name="score[SOL-04]" value="2">2 <input type="radio" name="score[SOL-04]" value="3">3 <input type="radio" name="score[SOL-04]" value="4">4 <input type="radio" name="score[SOL-04]" value="5">5</td><td><textarea name="comments[SOL-04]" rows="2" placeholder="Descreva a anomalia e o plano de ação..."></textarea><div class="evidence-upload" id="evidence-container-SOL-04"><label style="font-size: 0.8em; font-weight: normal;">Anexar evidência (obrigatório para nota ≤ 3):</label><input type="file" name="files[SOL-04]" accept="image/*"></div></td></tr>
+                        <tr><td><b>SOL-05</b> - A equipe demonstra Autodisciplina na manutenção geral dos padrões do programa SOL?</td><td class="score-options" data-id="SOL-05"><input type="radio" name="score[SOL-05]" value="1" required>1 <input type="radio" name="score[SOL-05]" value="2">2 <input type="radio" name="score[SOL-05]" value="3">3 <input type="radio" name="score[SOL-05]" value="4">4 <input type="radio" name="score[SOL-05]" value="5">5</td><td><textarea name="comments[SOL-05]" rows="2" placeholder="Descreva a anomalia e o plano de ação..."></textarea><div class="evidence-upload" id="evidence-container-SOL-05"><label style="font-size: 0.8em; font-weight: normal;">Anexar evidência (obrigatório para nota ≤ 3):</label><input type="file" name="files[SOL-05]" accept="image/*"></div></td></tr>
+                    </table>
+                </details>
+
+                <details>
+                    <summary>2. Pilar: Gestão Documental</summary>
+                    <table>
+                        <tr><th>Critério de Avaliação</th><th>Pontuação (1-5)</th><th>Comentários / Plano de Ação e Evidência</th></tr>
+                        <tr><td><b>GD-01</b> - A equipe utiliza a versão mais recente dos documentos (políticas, procedimentos) disponível no repositório oficial (Drive)?</td><td class="score-options" data-id="GD-01"><input type="radio" name="score[GD-01]" value="1" required>1 <input type="radio" name="score[GD-01]" value="2">2 <input type="radio" name="score[GD-01]" value="3">3 <input type="radio" name="score[GD-01]" value="4">4 <input type="radio" name="score[GD-01]" value="5">5</td><td><textarea name="comments[GD-01]" rows="2" placeholder="Descreva a anomalia e o plano de ação..."></textarea><div class="evidence-upload" id="evidence-container-GD-01"><label style="font-size: 0.8em; font-weight: normal;">Anexar evidência (obrigatório para nota ≤ 3):</label><input type="file" name="files[GD-01]" accept="image/*"></div></td></tr>
+                        <tr><td><b>GD-02</b> - Não há evidências de uso de documentos paralelos, obsoletos ou impressões desatualizadas na área de trabalho?</td><td class="score-options" data-id="GD-02"><input type="radio" name="score[GD-02]" value="1" required>1 <input type="radio" name="score[GD-02]" value="2">2 <input type="radio" name="score[GD-02]" value="3">3 <input type="radio" name="score[GD-02]" value="4">4 <input type="radio" name="score[GD-02]" value="5">5</td><td><textarea name="comments[GD-02]" rows="2" placeholder="Descreva a anomalia e o plano de ação..."></textarea><div class="evidence-upload" id="evidence-container-GD-02"><label style="font-size: 0.8em; font-weight: normal;">Anexar evidência (obrigatório para nota ≤ 3):</label><input type="file" name="files[GD-02]" accept="image/*"></div></td></tr>
+                        <tr><td><b>GD-03</b> - Os registros e formulários preenchidos pela equipe são os padrões do SIG e estão armazenados de forma organizada e segura?</td><td class="score-options" data-id="GD-03"><input type="radio" name="score[GD-03]" value="1" required>1 <input type="radio" name="score[GD-03]" value="2">2 <input type="radio" name="score[GD-03]" value="3">3 <input type="radio" name="score[GD-03]" value="4">4 <input type="radio" name="score[GD-03]" value="5">5</td><td><textarea name="comments[GD-03]" rows="2" placeholder="Descreva a anomalia e o plano de ação..."></textarea><div class="evidence-upload" id="evidence-container-GD-03"><label style="font-size: 0.8em; font-weight: normal;">Anexar evidência (obrigatório para nota ≤ 3):</label><input type="file" name="files[GD-03]" accept="image/*"></div></td></tr>
+                        <tr><td><b>GD-04</b> - A equipe demonstra conhecimento sobre como solicitar a criação ou revisão de um documento normativo, conforme procedimento?</td><td class="score-options" data-id="GD-04"><input type="radio" name="score[GD-04]" value="1" required>1 <input type="radio" name="score[GD-04]" value="2">2 <input type="radio" name="score[GD-04]" value="3">3 <input type="radio" name="score[GD-04]" value="4">4 <input type="radio" name="score[GD-04]" value="5">5</td><td><textarea name="comments[GD-04]" rows="2" placeholder="Descreva a anomalia e o plano de ação..."></textarea><div class="evidence-upload" id="evidence-container-GD-04"><label style="font-size: 0.8em; font-weight: normal;">Anexar evidência (obrigatório para nota ≤ 3):</label><input type="file" name="files[GD-04]" accept="image/*"></div></td></tr>
+                        <tr><td><b>GD-05</b> - Os arquivos no Drive Triunfante da unidade estão organizados seguindo a estrutura e padronização definidas?</td><td class="score-options" data-id="GD-05"><input type="radio" name="score[GD-05]" value="1" required>1 <input type="radio" name="score[GD-05]" value="2">2 <input type="radio" name="score[GD-05]" value="3">3 <input type="radio" name="score[GD-05]" value="4">4 <input type="radio" name="score[GD-05]" value="5">5</td><td><textarea name="comments[GD-05]" rows="2" placeholder="Descreva a anomalia e o plano de ação..."></textarea><div class="evidence-upload" id="evidence-container-GD-05"><label style="font-size: 0.8em; font-weight: normal;">Anexar evidência (obrigatório para nota ≤ 3):</label><input type="file" name="files[GD-05]" accept="image/*"></div></td></tr>
+                    </table>
+                </details>
+                
+                <details>
+                    <summary>3. Pilar: Indicadores</summary>
+                    <table>
+                        <tr><th>Critério de Avaliação</th><th>Pontuação (1-5)</th><th>Comentários / Plano de Ação e Evidência</th></tr>
+                        <tr><td><b>IND-01</b> - Os principais KPIs da unidade estão definidos, atualizados e visíveis para as equipes em quadros de gestão ou painéis?</td><td class="score-options" data-id="IND-01"><input type="radio" name="score[IND-01]" value="1" required>1 <input type="radio" name="score[IND-01]" value="2">2 <input type="radio" name="score[IND-01]" value="3">3 <input type="radio" name="score[IND-01]" value="4">4 <input type="radio" name="score[IND-01]" value="5">5</td><td><textarea name="comments[IND-01]" rows="2" placeholder="Descreva a anomalia e o plano de ação..."></textarea><div class="evidence-upload" id="evidence-container-IND-01"><label style="font-size: 0.8em; font-weight: normal;">Anexar evidência (obrigatório para nota ≤ 3):</label><input type="file" name="files[IND-01]" accept="image/*"></div></td></tr>
+                        <tr><td><b>IND-02</b> - Existem evidências de que as equipes se reúnem periodicamente para analisar os resultados dos indicadores?</td><td class="score-options" data-id="IND-02"><input type="radio" name="score[IND-02]" value="1" required>1 <input type="radio" name="score[IND-02]" value="2">2 <input type="radio" name="score[IND-02]" value="3">3 <input type="radio" name="score[IND-02]" value="4">4 <input type="radio" name="score[IND-02]" value="5">5</td><td><textarea name="comments[IND-02]" rows="2" placeholder="Descreva a anomalia e o plano de ação..."></textarea><div class="evidence-upload" id="evidence-container-IND-02"><label style="font-size: 0.8em; font-weight: normal;">Anexar evidência (obrigatório para nota ≤ 3):</label><input type="file" name="files[IND-02]" accept="image/*"></div></td></tr>
+                        <tr><td><b>IND-03</b> - Para os indicadores que estão fora da meta, existem planos de ação claros (o quê, quem, quando) registrados e em andamento?</td><td class="score-options" data-id="IND-03"><input type="radio" name="score[IND-03]" value="1" required>1 <input type="radio" name="score[IND-03]" value="2">2 <input type="radio" name="score[IND-03]" value="3">3 <input type="radio" name="score[IND-03]" value="4">4 <input type="radio" name="score[IND-03]" value="5">5</td><td><textarea name="comments[IND-03]" rows="2" placeholder="Descreva a anomalia e o plano de ação..."></textarea><div class="evidence-upload" id="evidence-container-IND-03"><label style="font-size: 0.8em; font-weight: normal;">Anexar evidência (obrigatório para nota ≤ 3):</label><input type="file" name="files[IND-03]" accept="image/*"></div></td></tr>
+                        <tr><td><b>IND-04</b> - As metas para os indicadores são claras, conhecidas pelas equipes e desdobradas a partir dos objetivos da empresa?</td><td class="score-options" data-id="IND-04"><input type="radio" name="score[IND-04]" value="1" required>1 <input type="radio" name="score[IND-04]" value="2">2 <input type="radio" name="score[IND-04]" value="3">3 <input type="radio" name="score[IND-04]" value="4">4 <input type="radio" name="score[IND-04]" value="5">5</td><td><textarea name="comments[IND-04]" rows="2" placeholder="Descreva a anomalia e o plano de ação..."></textarea><div class="evidence-upload" id="evidence-container-IND-04"><label style="font-size: 0.8em; font-weight: normal;">Anexar evidência (obrigatório para nota ≤ 3):</label><input type="file" name="files[IND-04]" accept="image/*"></div></td></tr>
+                        <tr><td><b>IND-05</b> - A fonte dos dados para os indicadores é confiável e o método de cálculo é padronizado, garantindo a acuracidade da informação?</td><td class="score-options" data-id="IND-05"><input type="radio" name="score[IND-05]" value="1" required>1 <input type="radio" name="score[IND-05]" value="2">2 <input type="radio" name="score[IND-05]" value="3">3 <input type="radio" name="score[IND-05]" value="4">4 <input type="radio" name="score[IND-05]" value="5">5</td><td><textarea name="comments[IND-05]" rows="2" placeholder="Descreva a anomalia e o plano de ação..."></textarea><div class="evidence-upload" id="evidence-container-IND-05"><label style="font-size: 0.8em; font-weight: normal;">Anexar evidência (obrigatório para nota ≤ 3):</label><input type="file" name="files[IND-05]" accept="image/*"></div></td></tr>
+                    </table>
+                </details>
+                
+                <details>
+                    <summary>4. Pilar: Melhoria Contínua</summary>
+                    <table>
+                        <tr><th>Critério de Avaliação</th><th>Pontuação (1-5)</th><th>Comentários / Plano de Ação e Evidência</th></tr>
+                        <tr><td><b>MC-01</b> - A equipe demonstra conhecer e utilizar o processo formal para registrar anomalias ou sugestões de melhoria?</td><td class="score-options" data-id="MC-01"><input type="radio" name="score[MC-01]" value="1" required>1 <input type="radio" name="score[MC-01]" value="2">2 <input type="radio" name="score[MC-01]" value="3">3 <input type="radio" name="score[MC-01]" value="4">4 <input type="radio" name="score[MC-01]" value="5">5</td><td><textarea name="comments[MC-01]" rows="2" placeholder="Descreva a anomalia e o plano de ação..."></textarea><div class="evidence-upload" id="evidence-container-MC-01"><label style="font-size: 0.8em; font-weight: normal;">Anexar evidência (obrigatório para nota ≤ 3):</label><input type="file" name="files[MC-01]" accept="image/*"></div></td></tr>
+                        <tr><td><b>MC-02</b> - Problemas recentes foram tratados com uma análise de causa raiz (ex: 5 Porquês) para evitar reincidência?</td><td class="score-options" data-id="MC-02"><input type="radio" name="score[MC-02]" value="1" required>1 <input type="radio" name="score[MC-02]" value="2">2 <input type="radio" name="score[MC-02]" value="3">3 <input type="radio" name="score[MC-02]" value="4">4 <input type="radio" name="score[MC-02]" value="5">5</td><td><textarea name="comments[MC-02]" rows="2" placeholder="Descreva a anomalia e o plano de ação..."></textarea><div class="evidence-upload" id="evidence-container-MC-02"><label style="font-size: 0.8em; font-weight: normal;">Anexar evidência (obrigatório para nota ≤ 3):</label><input type="file" name="files[MC-02]" accept="image/*"></div></td></tr>
+                        <tr><td><b>MC-03</b> - As ações corretivas de auditorias anteriores foram implementadas e sua eficácia foi verificada dentro do prazo?</td><td class="score-options" data-id="MC-03"><input type="radio" name="score[MC-03]" value="1" required>1 <input type="radio" name="score[MC-03]" value="2">2 <input type="radio" name="score[MC-03]" value="3">3 <input type="radio" name="score[MC-03]" value="4">4 <input type="radio" name="score[MC-03]" value="5">5</td><td><textarea name="comments[MC-03]" rows="2" placeholder="Descreva a anomalia e o plano de ação..."></textarea><div class="evidence-upload" id="evidence-container-MC-03"><label style="font-size: 0.8em; font-weight: normal;">Anexar evidência (obrigatório para nota ≤ 3):</label><input type="file" name="files[MC-03]" accept="image/*"></div></td></tr>
+                        <tr><td><b>MC-04</b> - A equipe é incentivada a dar sugestões proativas de melhoria, mesmo que não haja um problema aparente?</td><td class="score-options" data-id="MC-04"><input type="radio" name="score[MC-04]" value="1" required>1 <input type="radio" name="score[MC-04]" value="2">2 <input type="radio" name="score[MC-04]" value="3">3 <input type="radio" name="score[MC-04]" value="4">4 <input type="radio" name="score[MC-04]" value="5">5</td><td><textarea name="comments[MC-04]" rows="2" placeholder="Descreva a anomalia e o plano de ação..."></textarea><div class="evidence-upload" id="evidence-container-MC-04"><label style="font-size: 0.8em; font-weight: normal;">Anexar evidência (obrigatório para nota ≤ 3):</label><input type="file" name="files[MC-04]" accept="image/*"></div></td></tr>
+                        <tr><td><b>MC-05</b> - Existem evidências de melhorias implementadas nos últimos 6 meses que resultaram em ganhos de eficiência, qualidade ou segurança?</td><td class="score-options" data-id="MC-05"><input type="radio" name="score[MC-05]" value="1" required>1 <input type="radio" name="score[MC-05]" value="2">2 <input type="radio" name="score[MC-05]" value="3">3 <input type="radio" name="score[MC-05]" value="4">4 <input type="radio" name="score[MC-05]" value="5">5</td><td><textarea name="comments[MC-05]" rows="2" placeholder="Descreva a anomalia e o plano de ação..."></textarea><div class="evidence-upload" id="evidence-container-MC-05"><label style="font-size: 0.8em; font-weight: normal;">Anexar evidência (obrigatório para nota ≤ 3):</label><input type="file" name="files[MC-05]" accept="image/*"></div></td></tr>
+                    </table>
+                </details>
+
+                <details>
+                    <summary>5. Pilar: Gestão de Mudanças</summary>
+                    <table>
+                        <tr><th>Critério de Avaliação</th><th>Pontuação (1-5)</th><th>Comentários / Plano de Ação e Evidência</th></tr>
+                        <tr><td><b>GM-01</b> - Para mudanças recentes no processo ou sistema, a equipe recebeu comunicação prévia e clara sobre o que, por que e quando iria mudar?</td><td class="score-options" data-id="GM-01"><input type="radio" name="score[GM-01]" value="1" required>1 <input type="radio" name="score[GM-01]" value="2">2 <input type="radio" name="score[GM-01]" value="3">3 <input type="radio" name="score[GM-01]" value="4">4 <input type="radio" name="score[GM-01]" value="5">5</td><td><textarea name="comments[GM-01]" rows="2" placeholder="Descreva a anomalia e o plano de ação..."></textarea><div class="evidence-upload" id="evidence-container-GM-01"><label style="font-size: 0.8em; font-weight: normal;">Anexar evidência (obrigatório para nota ≤ 3):</label><input type="file" name="files[GM-01]" accept="image/*"></div></td></tr>
+                        <tr><td><b>GM-02</b> - A equipe recebeu treinamento ou orientação adequada antes da implementação de novas ferramentas ou procedimentos?</td><td class="score-options" data-id="GM-02"><input type="radio" name="score[GM-02]" value="1" required>1 <input type="radio" name="score[GM-02]" value="2">2 <input type="radio" name="score[GM-02]" value="3">3 <input type="radio" name="score[GM-02]" value="4">4 <input type="radio" name="score[GM-02]" value="5">5</td><td><textarea name="comments[GM-02]" rows="2" placeholder="Descreva a anomalia e o plano de ação..."></textarea><div class="evidence-upload" id="evidence-container-GM-02"><label style="font-size: 0.8em; font-weight: normal;">Anexar evidência (obrigatório para nota ≤ 3):</label><input type="file" name="files[GM-02]" accept="image/*"></div></td></tr>
+                        <tr><td><b>GM-03</b> - A liderança da unidade demonstrou apoio visível à mudança, ajudando a engajar a equipe e a remover barreiras?</td><td class="score-options" data-id="GM-03"><input type="radio" name="score[GM-03]" value="1" required>1 <input type="radio" name="score[GM-03]" value="2">2 <input type="radio" name="score[GM-03]" value="3">3 <input type="radio" name="score[GM-03]" value="4">4 <input type="radio" name="score[GM-03]" value="5">5</td><td><textarea name="comments[GM-03]" rows="2" placeholder="Descreva a anomalia e o plano de ação..."></textarea><div class="evidence-upload" id="evidence-container-GM-03"><label style="font-size: 0.8em; font-weight: normal;">Anexar evidência (obrigatório para nota ≤ 3):</label><input type="file" name="files[GM-03]" accept="image/*"></div></td></tr>
+                        <tr><td><b>GM-04</b> - Houve uma análise de impacto antes da mudança para identificar e mitigar possíveis riscos?</td><td class="score-options" data-id="GM-04"><input type="radio" name="score[GM-04]" value="1" required>1 <input type="radio" name="score[GM-04]" value="2">2 <input type="radio" name="score[GM-04]" value="3">3 <input type="radio" name="score[GM-04]" value="4">4 <input type="radio" name="score[GM-04]" value="5">5</td><td><textarea name="comments[GM-04]" rows="2" placeholder="Descreva a anomalia e o plano de ação..."></textarea><div class="evidence-upload" id="evidence-container-GM-04"><label style="font-size: 0.8em; font-weight: normal;">Anexar evidência (obrigatório para nota ≤ 3):</label><input type="file" name="files[GM-04]" accept="image/*"></div></td></tr>
+                        <tr><td><b>GM-05</b> - Após a mudança, houve um acompanhamento para verificar se os resultados esperados foram alcançados e se a equipe se adaptou bem?</td><td class="score-options" data-id="GM-05"><input type="radio" name="score[GM-05]" value="1" required>1 <input type="radio" name="score[GM-05]" value="2">2 <input type="radio" name="score[GM-05]" value="3">3 <input type="radio" name="score[GM-05]" value="4">4 <input type="radio" name="score[GM-05]" value="5">5</td><td><textarea name="comments[GM-05]" rows="2" placeholder="Descreva a anomalia e o plano de ação..."></textarea><div class="evidence-upload" id="evidence-container-GM-05"><label style="font-size: 0.8em; font-weight: normal;">Anexar evidência (obrigatório para nota ≤ 3):</label><input type="file" name="files[GM-05]" accept="image/*"></div></td></tr>
+                    </table>
+                </details>
+                
+                <fieldset>
+                    <legend>Resultado Final</legend>
+                    <h2>Score Final: <span id="score-display">0.00</span></h2>
+                    <input type="hidden" id="score_final" name="score_final" value="0">
+                </fieldset>
+                
+                <fieldset>
+                    <legend>Observações Gerais</legend>
+                    <textarea id="observacoes_gerais" name="observacoes_gerais" rows="4"></textarea>
+                </fieldset>
+    
+                <input id="submit-button" type="submit" value="Finalizar Auditoria S.I.G.">
+    
+            </form>
+        </div>
+
+        <div id="success-message">
+            <h2>✔ Auditoria Enviada com Sucesso!</h2>
+            <p>Os dados e as evidências foram registrados corretamente.</p>
+            <button onclick="window.location.reload()" class="new-audit-button">Iniciar Nova Auditoria</button>
+        </div>
+    </div>
+
+    <script>
+        // O JavaScript para data, score, upload condicional e envio permanece o mesmo
+        function calculateScore() {
+            const scoreInputs = document.querySelectorAll('input[type="radio"]:checked');
+            let totalScore = 0;
+            scoreInputs.forEach(input => {
+                totalScore += parseFloat(input.value);
+            });
+            const answeredQuestions = scoreInputs.length;
+            const averageScore = answeredQuestions > 0 ? (totalScore / answeredQuestions) : 0;
+            document.getElementById('score-display').textContent = averageScore.toFixed(2);
+            document.getElementById('score_final').value = averageScore.toFixed(2);
+        }
+        document.addEventListener('DOMContentLoaded', function() {
+            const dateInput = document.getElementById('data_auditoria');
+            const today = new Date().toISOString().split('T')[0];
+            dateInput.value = today;
+            dateInput.readOnly = true;
+        });
+        document.querySelectorAll('input[type="radio"]').forEach(radio => {
+            radio.addEventListener('change', function(event) {
+                calculateScore();
+                const score = parseInt(event.target.value);
+                const name = event.target.name;
+                const id = name.match(/\[(.*?)\]/)[1];
+                const evidenceContainer = document.getElementById('evidence-container-' + id);
+                if (evidenceContainer) {
+                    const fileInput = evidenceContainer.querySelector('input[type="file"]');
+                    if (score <= 3) {
+                        evidenceContainer.style.display = 'block';
+                        fileInput.required = true;
+                    } else {
+                        evidenceContainer.style.display = 'none';
+                        fileInput.required = false;
+                        fileInput.value = '';
+                    }
+                }
+            });
+        });
+        
+        const form = document.getElementById('audit-form');
+        const url = "https://script.google.com/macros/s/AKfycbzxxl_1GlL4nWGcVIq1rcnTS4wx0VcbQ9TGuumeT9txWKK9FJ6V47eQvYoS2Um_LVZwfw/exec";
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const submitButton = document.getElementById('submit-button');
+            submitButton.value = 'Enviando... Por favor, aguarde.';
+            submitButton.disabled = true;
+
+            const promises = [];
+            const auditItems = [];
+
+            document.querySelectorAll('.score-options').forEach(cell => {
+                const id = cell.dataset.id;
+                const scoreInput = document.querySelector(`input[name="score[${id}]"]:checked`);
+                const commentInput = document.querySelector(`textarea[name="comments[${id}]"]`);
+                const fileInput = document.querySelector(`input[name="files[${id}]"]`);
+                const itemData = {
+                    id: id,
+                    score: scoreInput ? scoreInput.value : '0',
+                    comment: commentInput ? commentInput.value : '',
+                    fileName: null,
+                    fileData: null
+                };
+                if (fileInput && fileInput.files.length > 0) {
+                    const file = fileInput.files[0];
+                    const reader = new FileReader();
+                    const promise = new Promise((resolve, reject) => {
+                        reader.onloadend = () => {
+                            itemData.fileName = file.name;
+                            itemData.fileData = reader.result;
+                            resolve();
+                        };
+                        reader.onerror = reject;
+                        reader.readAsDataURL(file);
+                    });
+                    promises.push(promise);
+                }
+                auditItems.push(itemData);
+            });
+
+            Promise.all(promises).then(() => {
+                const formData = {
+                    data_auditoria: document.getElementById('data_auditoria').value,
+                    unidade_auditada: document.getElementById('unidade_auditada').value,
+                    auditor_lider: document.getElementById('auditor_lider').value,
+                    observacoes_gerais: document.getElementById('observacoes_gerais').value,
+                    score_final: document.getElementById('score_final').value,
+                    items: auditItems
+                };
+                
+                fetch(url, {
+                    method: 'POST',
+                    body: JSON.stringify(formData),
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' }
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.result === 'success') {
+                        document.getElementById('audit-form-container').style.display = 'none';
+                        document.getElementById('success-message').style.display = 'block';
+                    } else {
+                        throw new Error(data.message || 'Erro desconhecido no servidor.');
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert('Ocorreu um erro ao enviar a auditoria: ' + error.message);
+                    submitButton.value = 'Finalizar e Salvar Auditoria SIG';
+                    submitButton.disabled = false;
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
